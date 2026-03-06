@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Pool Manager</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Car Pool Manager</h1>
+            <p class="subtitle">Manage your carpool expenses easily</p>
+        </header>
+
+        <!-- Members Section -->
+        <section class="card">
+            <h2>👥 Members</h2>
+            <div class="input-group">
+                <input type="text" id="memberName" placeholder="Enter member name">
+                <button onclick="addMember()" class="btn btn-primary">Add Member</button>
+            </div>
+            <div id="membersList" class="members-list"></div>
+        </section>
+
+        <!-- Car Selection Section -->
+        <section class="card">
+            <h2>🚙 Car Selection for This Month</h2>
+            <div class="car-selection">
+                <select id="carOwnerSelect" class="select-box">
+                    <option value="">Select car owner</option>
+                </select>
+                <button onclick="selectCar()" class="btn btn-secondary">Set Car</button>
+            </div>
+            <div id="selectedCar" class="selected-car"></div>
+        </section>
+
+        <!-- Expenses Section -->
+        <section class="card">
+            <h2>💰 Add Expenses</h2>
+            <div class="expense-form">
+                <select id="expenseMember" class="select-box">
+                    <option value="">Select member</option>
+                </select>
+                <input type="number" id="expenseAmount" placeholder="Amount" min="0" step="0.01">
+                <input type="text" id="expenseDescription" placeholder="Description (optional)">
+                <input type="date" id="expenseDate" class="date-input">
+                <button onclick="addExpense()" class="btn btn-primary">Add Expense</button>
+            </div>
+            <div id="expensesList" class="expenses-list"></div>
+        </section>
+
+        <!-- Summary Section -->
+        <section class="card summary-card">
+            <h2>📊 Monthly Summary</h2>
+            <div id="summary" class="summary">
+                <div class="summary-item">
+                    <span class="label">Total Expenses:</span>
+                    <span id="totalExpenses" class="value">₹0.00</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Per Person:</span>
+                    <span id="perPerson" class="value">₹0.00</span>
+                </div>
+                <div id="individualSummary" class="individual-summary"></div>
+            </div>
+            <button onclick="resetMonth()" class="btn btn-danger">Reset Month</button>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
